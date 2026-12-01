@@ -1,3 +1,12 @@
+/* ==========================================================
+   MAIN: lo que se pinta dentro de #app
+   (requiere shell.css cargado antes, por las variables :root)
+   ========================================================== */
+
+/* ==========================================================
+   TARJETAS Y BOTONES
+   ========================================================== */
+
 .card {
   display: flex;
   flex-direction: column;
@@ -6,6 +15,17 @@
   padding: 1rem;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
   margin-bottom: 1rem;
+}
+
+.card h2,
+.card h3 {
+  margin-top: 0;
+  color: #111C2D;
+}
+
+.card p {
+  line-height: 1.5;
+  color: #374151;
 }
 
 .btn-link {
@@ -21,6 +41,11 @@
   align-self: flex-start;
 }
 
+.btn-link:hover {
+  background-color: #0D6E0E;
+  box-shadow: 0 6px 8px rgba(13, 110, 14, 0.35);
+}
+
 .btn-delete {
   display: inline-block;
   padding: 10px 20px;
@@ -34,25 +59,9 @@
   align-self: flex-start;
 }
 
-.btn-link:hover {
-  background-color: #0D6E0E;
-  box-shadow: 0 6px 8px rgba(13, 110, 14, 0.35);
-}
-
 .btn-delete:hover {
   background-color: #871515;
   box-shadow: 0 6px 8px rgba(134, 20, 20, 0.35);
-}
-
-.card h2,
-.card h3 {
-  margin-top: 0;
-  color: #111C2D;
-}
-
-.card p {
-  line-height: 1.5;
-  color: #374151;
 }
 
 button.btn-secundario {
@@ -65,16 +74,36 @@ button.btn-secundario {
   margin-top: auto;
   align-self: flex-start;
 }
-/* Responsividad de las tarjetas en pantallas medianas/grandes */
+
 @media (min-width: 48rem) {
-  .card {
-    padding: 1.25rem;
+  .card { padding: 1.25rem; }
+}
+
+@media (min-width: 64rem) {
+  .card { padding: 1.5rem; }
+}
+
+/* ==========================================================
+   GRID DE ALIMENTOS (Inicio)
+   ========================================================== */
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
   }
 }
 
 @media (min-width: 64rem) {
-  .card {
-    padding: 1.5rem;
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
   }
 }
 
@@ -87,6 +116,20 @@ button.btn-secundario {
   margin: 0 auto 1rem;
 }
 
+/* ==========================================================
+   DETALLE DE ITEM
+   ========================================================== */
+
+.item-detail-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.item-detail {
+  padding: 1rem;
+}
+
 .item-detail-image {
   width: 100%;
   max-width: 280px;
@@ -95,6 +138,87 @@ button.btn-secundario {
   margin: 0 auto 1.5rem;
   border-radius: 0.5rem;
 }
+
+@media (min-width: 48rem) {
+  .item-detail { padding: 1.5rem; }
+  .item-detail-content {
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .item-detail { padding: 2rem; }
+  .item-detail-content {
+    grid-template-columns: 3fr 1fr;
+    gap: 2rem;
+  }
+}
+
+/* ==========================================================
+   SKELETON LOADER
+   ========================================================== */
+
+.skeleton-card {
+  background: white;
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.08);
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+  border-radius: 0.25rem;
+}
+
+.skeleton-title {
+  height: 1.75rem;
+  width: 40%;
+  margin-bottom: 1.2rem;
+}
+
+.skeleton-line {
+  height: 1rem;
+  width: 100%;
+  margin-bottom: 0.75rem;
+}
+
+.skeleton-line.short {
+  width: 60%;
+}
+
+@keyframes skeleton-loading {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ==========================================================
+   DIAGNÓSTICO DE ALMACENAMIENTO
+   ========================================================== */
+
+.storage-card {
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  margin-top: 1rem;
+}
+
+.storage-card h3 {
+  margin-top: 0;
+}
+
+.storage-meta {
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+/* ==========================================================
+   SERVICE WORKER LAB
+   ========================================================== */
+
 .sw-ok {
   color: #15803d;
   font-weight: 600;
@@ -111,6 +235,7 @@ button.btn-secundario {
   font-size: 0.85rem;
   word-break: break-word;
 }
+
 .sw-update-banner {
   display: flex;
   align-items: center;
@@ -127,6 +252,10 @@ button.btn-secundario {
 
 .sw-update-banner button {
   white-space: nowrap;
+}
+
+.sw-update-banner[hidden] {
+  display: none !important;
 }
 
 .sw-lifecycle {
@@ -153,6 +282,396 @@ button.btn-secundario {
   background: #f0fdf4;
 }
 
-.sw-update-banner[hidden] {
-  display: none !important;
+/* ==========================================================
+   ACERCA DE
+   ========================================================== */
+
+.about {
+  width: 100%;
+}
+
+.about-hero {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 32px;
+  margin-bottom: 24px;
+}
+
+.about-lead {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.about-features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.about-feature {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.about-feature:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.about-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--green-100);
+  color: var(--green-900);
+  margin-bottom: 16px;
+}
+
+.about-feature h3 {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+  color: var(--green-900);
+}
+
+.about-feature p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* ==========================================================
+   CONTACTO
+   ========================================================== */
+
+.contact {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.contact .page-title {
+  margin-bottom: 0;
+}
+
+.contact-card {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px;
+}
+
+.contact-card-header {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.contact-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+  color: var(--green-900);
+}
+
+.contact-desc {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.contact-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--green-100);
+  color: var(--green-900);
+}
+
+/* Botones */
+.contact-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border: 2px solid var(--green-700);
+  border-radius: 10px;
+  background: var(--green-700);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+
+.contact-btn:hover {
+  background: var(--green-900);
+  border-color: var(--green-900);
+}
+
+.contact-btn:active {
+  transform: scale(0.98);
+}
+
+.contact-btn:focus-visible,
+.contact-field input:focus-visible {
+  outline: 3px solid var(--green-100);
+  outline-offset: 2px;
+}
+
+.contact-btn-outline {
+  background: #fff;
+  color: var(--green-700);
+}
+
+.contact-btn-outline:hover {
+  background: var(--green-100);
+  color: var(--green-900);
+}
+
+/* Mensajes de estado (los llena tu JS) */
+.contact-status,
+.contact-permission {
+  margin: 14px 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.contact-status:empty {
+  display: none;
+}
+
+.contact-permission {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #f4f4f4;
+}
+
+/* Separador "o" */
+.contact-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 18px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.contact-divider::before,
+.contact-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e5e7eb;
+}
+
+/* Campo */
+.contact-field label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.contact-input-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.contact-field input {
+  flex: 1 1 240px;
+  min-width: 0;
+  padding: 11px 14px;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fafafa;
+  font: inherit;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.contact-field input:focus {
+  outline: none;
+  border-color: var(--green-700);
+  background: #fff;
+}
+
+/* Resultados (cada centro que pinta tu JS) */
+.contact-results {
+  margin-top: 20px;
+}
+
+.contact-results:empty {
+  display: none;
+}
+
+.contact-results > * {
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  border: 1px solid #e5e7eb;
+  border-left: 4px solid var(--green-700);
+  border-radius: 12px;
+  background: #fafafa;
+}
+
+.contact-results > *:last-child {
+  margin-bottom: 0;
+}
+
+/* Tarjeta de correo */
+.contact-mail {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.contact-email {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--green-700);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 2px solid var(--green-100);
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.contact-email:hover {
+  color: var(--green-900);
+  border-color: var(--green-700);
+}
+
+@media (max-width: 520px) {
+  .contact-card { padding: 20px; }
+  .contact-card-header { flex-direction: column; }
+  .contact-btn { width: 100%; }
+}
+
+/* ==========================================================
+   MODO OSCURO (vistas)
+   ========================================================== */
+
+body.dark-theme .card {
+  background-color: #1f2937;
+  color: #f3f4f6;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-theme .card h2,
+body.dark-theme .card h3 {
+  color: #f3f4f6;
+}
+
+body.dark-theme .card p {
+  color: #d1d5db;
+}
+
+body.dark-theme .skeleton-card {
+  background-color: #1f2937;
+}
+
+body.dark-theme .skeleton {
+  background: linear-gradient(90deg, #374151 25%, #4b5563 50%, #374151 75%);
+}
+
+body.dark-theme .storage-card {
+  background-color: #374151;
+  color: #f3f4f6;
+  border-color: #4b5563;
+}
+
+body.dark-theme .storage-card h3 {
+  color: #f3f4f6;
+}
+
+body.dark-theme .storage-card p {
+  color: #d1d5db;
+}
+
+body.dark-theme .storage-meta {
+  color: #9ca3af;
+}
+
+body.dark-theme button.btn-secundario {
+  background-color: #4b5563;
+  color: #f3f4f6;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-theme button.btn-secundario:hover {
+  background-color: #6b7280;
+}
+
+/* Acerca de + Contacto */
+body.dark-theme .about-hero,
+body.dark-theme .about-feature,
+body.dark-theme .contact-card {
+  background: #1f2937;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-theme .about-lead,
+body.dark-theme .contact-field label {
+  color: #f3f4f6;
+}
+
+body.dark-theme .about-feature h3,
+body.dark-theme .contact-card h3 {
+  color: #86efac;
+}
+
+body.dark-theme .about-feature p,
+body.dark-theme .contact-desc,
+body.dark-theme .contact-status,
+body.dark-theme .contact-permission {
+  color: #d1d5db;
+}
+
+body.dark-theme .about-icon,
+body.dark-theme .contact-icon {
+  background: #14532d;
+  color: #86efac;
+}
+
+body.dark-theme .contact-permission {
+  background: #374151;
+}
+
+body.dark-theme .contact-field input {
+  background: #374151;
+  border-color: #4b5563;
+  color: #f3f4f6;
+}
+
+body.dark-theme .contact-btn-outline {
+  background: transparent;
+  color: #86efac;
+}
+
+body.dark-theme .contact-results > * {
+  background: #374151;
+  border-color: #4b5563;
+  border-left-color: #22c55e;
+}
+
+body.dark-theme .contact-email {
+  color: #86efac;
+  border-color: #14532d;
 }

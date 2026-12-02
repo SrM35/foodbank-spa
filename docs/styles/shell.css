@@ -10,21 +10,47 @@
 /* ---------- VARIABLES (las usa main.css) ---------- */
 
 :root {
-  --green-900: #0b5d1e;
-  --green-700: #118a2a;
-  --green-100: #d3f0d8;
-  --text: #111827;
-  --muted: #6b7280;
+  /* Nueva Paleta Modo Claro */
+  --primary: #22C55E;
+  /* Verde esmeralda principal */
+  --primary-hover: #16A34A;
+  /* Hover más profundo */
+  --primary-text-dark: #15803D;
+  /* Verde oscuro legible para textos e íconos */
+  --primary-soft: rgba(34, 197, 94, 0.14);
+  /* Fondo suave para el enlace activo */
+
+  --bg-body: #F8FAFC;
+  /* Fondo principal */
+  --bg-surface: #FFFFFF;
+  /* Tarjetas, sidebar y header */
+  --bg-subtle: #F1F5F9;
+  /* Superficies secundarias / inputs */
+  --border-color: #E2E8F0;
+  /* Bordes sutiles */
+
+  --text: #1F2937;
+  /* Textos principales y a destacar */
+  --muted: #64748B;
+  /* Textos secundarios */
+
+  --green-900: #1F2937;
+  --green-700: #16A34A;
+  --green-100: rgba(34, 197, 94, 0.16);
+
+  --radius-input: 10px;
+  --radius-btn: 12px;
+  --radius-card: 14px;
   --radius: 16px;
-  --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  --shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.12);
+  --shadow: 0px 2px 8px rgba(31, 41, 55, 0.05);
+  --shadow-hover: 0px 10px 24px rgba(31, 41, 55, 0.10);
 }
 
 body {
   font-family: 'Poppins', sans-serif;
   margin: 0;
-  color: #111C2D;
-  background: #F5F5F5;
+  color: var(--text);
+  background: var(--bg-body);
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -35,12 +61,13 @@ body {
    ========================================================== */
 
 .mobile-header {
-  background: #ffffff;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
-  color: #108a11;
+  color: var(--text);
   padding: 1rem;
 }
 
@@ -55,11 +82,30 @@ body {
 }
 
 .menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
   border: none;
+  border-radius: var(--radius-btn);
   background: none;
-  color: #111C2D;
+  color: var(--text);
   font-size: 1.5rem;
   cursor: pointer;
+}
+
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(2px);
+  z-index: 999;
+}
+
+.sidebar.open+.sidebar-overlay.open {
+  display: block;
 }
 
 /* ---------- Badge EN LÍNEA / SIN CONEXIÓN ---------- */
@@ -91,7 +137,8 @@ body {
 
 .sidebar {
   display: none;
-  background: #ffffff;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-color);
   padding: 1.5rem 1.25rem;
   min-height: 100vh;
 }
@@ -113,13 +160,15 @@ body {
 .sidebar a {
   display: flex;
   align-items: center;
+  min-height: 44px;
   text-decoration: none;
-  padding: 1rem;
-  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-btn);
+  font-size: 0.95rem;
   font-weight: 500;
-  color: #111C2D;
+  color: var(--text);
   transition: all 0.2s ease;
-  gap: 0.5rem;
+  gap: 0.75rem;
 }
 
 .sidebar-header {
@@ -136,7 +185,7 @@ body {
 .tittle h1 {
   margin: 0;
   font-size: 1.25rem;
-  color: #108a11;
+  color: var(--text);
   font-weight: 700;
 }
 
@@ -150,7 +199,7 @@ body {
 nav {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0.5rem;
   flex-grow: 1;
 }
 
@@ -160,18 +209,19 @@ nav ul {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.5rem;
 }
 
 nav a.active {
-  background-color: #14ae1437;
-  color: #108a11;
-  box-shadow: 0 4px 6px rgba(16, 138, 17, 0.1);
+  background-color: var(--primary);
+  color: var(--text);
+  box-shadow: 0 4px 10px rgba(34, 197, 94, 0.25);
   font-weight: 700;
 }
 
 nav a:hover:not(.active) {
-  background-color: #DEE8FF;
+  background-color: var(--bg-subtle);
+  color: var(--text);
 }
 
 /* ---------- Botón instalar ---------- */
@@ -179,14 +229,14 @@ nav a:hover:not(.active) {
 .install-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.6rem;
+  min-height: 44px;
   margin-bottom: 2rem;
-  padding: 16px;
-  border: none;
-  border-radius: 0.5rem;
-  background: transparent;
-  color: #111C2D;
-  font-family: 'Poppins', sans-serif;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-btn);
+  background: var(--bg-subtle);
+  color: var(--text);
   font-size: 0.95rem;
   font-weight: 600;
   vertical-align: middle;
@@ -194,7 +244,8 @@ nav a:hover:not(.active) {
 }
 
 .install-btn:hover {
-  background: #DEE8FF;
+  background: var(--primary-soft);
+  border-color: var(--primary);
   transition: background-color 0.3s ease;
 }
 
@@ -202,7 +253,7 @@ nav a:hover:not(.active) {
   display: none;
 }
 
-.sidebar nav > .install-btn {
+.sidebar nav>.install-btn {
   width: 100%;
   margin: auto 0 0.25rem;
 }
@@ -219,18 +270,39 @@ main#app {
 }
 
 .page-title {
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   font-weight: 700;
-  color: #111C2D;
+  color: var(--text);
+  line-height: 1.2;
   margin-top: 0;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* ---------- Footer ---------- */
 
 .footer {
-  background: #0b5d1e;
-  color: #ffffff;
+  background: #1F2937;
+  color: #F8FAFC;
   padding: 2rem 2.5rem 1rem;
   margin-left: 0;
 }
@@ -248,28 +320,24 @@ main#app {
   margin: 0 0 0.5rem;
   font-size: 1.5rem;
   font-weight: 700;
+  color: var(--primary);
 }
 
 .footer-brand p,
-.footer-info span {
+.footer-info span,
+.footer-bottom p {
   margin: 0;
-  color: #d3f0d8;
+  color: #CBD5E1;
   font-size: 0.85rem;
 }
 
 .footer-bottom {
-  border-top: 1px solid rgba(255,255,255,0.2);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
   padding-top: 1rem;
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.5rem;
-}
-
-.footer-bottom p {
-  margin: 0;
-  font-size: 0.75rem;
-  color: #d3f0d8;
 }
 
 /* Responsive */
@@ -285,10 +353,6 @@ main#app {
   }
 }
 
-/* Modo oscuro */
-body.dark-theme .footer {
-  background: #0a2915;
-}
 /* ==========================================================
    BOTÓN DE TEMA
    ========================================================== */
@@ -380,11 +444,11 @@ body.dark-theme .footer {
   flex-shrink: 0;
   width: 42px;
   height: 42px;
-  margin: 0 0 0 auto; /* anula el margin-bottom de .install-btn y lo manda a la derecha */
+  margin: 0 0 0 auto;
   padding: 0;
   border-radius: 50%;
-  background: rgba(20, 174, 20, 0.12);
-  color: #108a11;
+  background: var(--primary-soft);
+  color: var(--primary-text-dark);
   cursor: pointer;
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
@@ -453,12 +517,10 @@ body.dark-theme .footer {
 
 @media (min-width: 48rem) {
 
-  .mobile-header {
-    display: none;
-  }
-
-  #menu-btn {
-    display: none;
+  .mobile-header,
+  #menu-btn,
+  .sidebar-overlay {
+    display: none !important;
   }
 
   .layout-container {
@@ -478,7 +540,7 @@ body.dark-theme .footer {
     overflow-y: auto;
     width: 260px;
     flex-shrink: 0;
-    border-right: 1px solid #E5E7EB;
+    border-right: 1px solid var(--border-color);
     box-shadow: none;
     max-width: none;
   }
@@ -494,7 +556,7 @@ body.dark-theme .footer {
   .tittle h1 {
     display: block;
     font-size: 1.5rem;
-    color: #108a11;
+    color: var(--text);
     margin: 0;
   }
 
@@ -525,9 +587,10 @@ body.dark-theme .footer {
     justify-content: flex-end;
     height: 0;
   }
+
   .footer {
-  margin-left: 260px;
-}
+    margin-left: 260px;
+  }
 }
 
 /* ==========================================================
@@ -612,102 +675,6 @@ body.dark-theme .install-btn {
 
 body.dark-theme .install-btn:hover {
   background: #39414e;
-}
-
-
-.storage-card {
-  background-color: #f9fafb;
-  border: 1px solid #e5e7eb;
-  border-radius: 0.75rem;
-  padding: 1rem;
-  margin-top: 1rem;
-}
-
-.storage-card h3 {
-  margin-top: 0;
-}
-
-.storage-meta {
-  font-size: 0.85rem;
-  color: #6b7280;
-}
-
-.install-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin-bottom: 2rem;
-  padding: 16px;
-  border: none;
-  border-radius: 0.5rem;
-  background: transparent;
-  color: #111C2D;
-  font-family: 'Poppins', sans-serif;
-  font-size: 0.95rem;
-  font-weight: 600;
-  vertical-align: middle;
-  cursor: pointer;
-}
-
-.install-btn:hover { 
-  background: #DEE8FF;
-  transition: background-color 0.3s ease;
-}
-
-.install-btn[hidden] { 
-  display: none; 
-}
-
-.sidebar nav > .install-btn {
-  width: 100%;
-  margin: auto 0 0.25rem;
-}
-
-.app-status {
-  display: none;
-}
-
-@media (min-width: 48rem) {
-  .app-status {
-    position: sticky;
-    top: 1rem;
-    z-index: 10;
-    display: flex;
-    align-items: flex-start;
-    justify-content: flex-end;
-    height: 0;
-  }
-}
-#notify-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 42px;
-  height: 42px;
-  margin: 0 0 0 auto; /* anula el margin-bottom de .install-btn y lo manda a la derecha */
-  padding: 0;
-  border-radius: 50%;
-  background: rgba(20, 174, 20, 0.12);
-  color: #108a11;
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-#notify-btn[hidden] {
-  display: none;
-}
-
-#notify-btn:hover {
-  background: rgba(20, 174, 20, 0.22);
-}
-
-#notify-btn:active {
-  transform: scale(0.92);
-}
-
-#notify-btn .material-symbols-rounded {
-  font-size: 24px;
 }
 
 /* Modo oscuro */

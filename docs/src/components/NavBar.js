@@ -1,13 +1,11 @@
-// Un "componente" en este contexto vanilla es simplemente una función que
-// devuelve un fragmento de HTML (string) o un nodo del DOM. No hay JSX,
-// pero la idea de "una función = una pieza de UI reutilizable" es la misma
-// que en React.
-
-// Shell: solo actualiza el estado visual
-// de los enlaces del nav que ya estan en el
-// index.html
-
 import { BASE_PATH } from "../config.js";
+
+function setMenuOpen(isOpen) {
+  const sidebar = document.getElementById("sidebar");
+  const overlay = document.getElementById("sidebar-overlay");
+  sidebar?.classList.toggle("open", isOpen);
+  overlay?.classList.toggle("open", isOpen);
+}
 
 export default function renderActiveLink(path) {
   document.querySelectorAll("nav a[data-link]").forEach((link) => {
@@ -15,27 +13,36 @@ export default function renderActiveLink(path) {
     link.classList.toggle("active", linkPath === path);
   });
 
-  const sidebar = document.getElementById("sidebar");
-  if (sidebar) {
-    sidebar.classList.remove("open");
-  }
+  setMenuOpen(false);
 }
 
 export function setupMobileMenu() {
   const menuBtn = document.getElementById("menu-btn");
   const sidebar = document.getElementById("sidebar");
+  const overlay = document.getElementById("sidebar-overlay");
 
-  if (menuBtn && sidebar) {
-    menuBtn.addEventListener("click", () => {
-      sidebar.classList.toggle("open");
-    });
-    document.addEventListener("click", (event) => {
-      const clickedOutside =
-        !sidebar.contains(event.target) && !menuBtn.contains(event.target);
+  if (!menuBtn || !sidebar) return;
 
-      if (sidebar.classList.contains("open") && clickedOutside) {
-        sidebar.classList.remove("open");
-      }
-    });
-  }
+  menuBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const willOpen = !sidebar.classList.contains("open");
+    setMenuOpen(willOpen);
+  });
+
+  overlay?.addEventListener("click", () => setMenuOpen(false));
+
+  document.addEventListener("click", (event) => {
+    const clickedOutside =
+      !sidebar.contains(event.target) && !menuBtn.contains(event.target);
+
+    if (sidebar.classList.contains("open") && clickedOutside) {
+      setMenuOpen(false);
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth >= 768 && sidebar.classList.contains("open")) {
+      setMenuOpen(false);
+    }
+  });
 }

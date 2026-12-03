@@ -618,78 +618,115 @@ textarea:focus-visible {
    ========================================================== */
 
 body.dark-theme {
-  background-color: #111827;
-  color: #f3f4f6;
+  /* Superficies escalonadas en Obsidian */
+  --bg-body: #0B1215;
+  --bg-surface: #131D22;
+  --bg-subtle: #1A262D;
+  --border-color: #24333B;
+
+  /* Textos de alto contraste */
+  --text: #F8FAFC;
+  --muted: #94A3B8;
+
+  /* Verdes calibrados para fondo oscuro */
+  --primary: #22C55E;
+  --primary-hover: #4ADE80;
+  --primary-text-dark: #4ADE80;
+  --primary-soft: rgba(34, 197, 94, 0.16);
+
+  /* Compatibilidad con vistas Acerca de y Contacto */
+  --green-900: #4ADE80;
+  --green-700: #22C55E;
+  --green-100: rgba(34, 197, 94, 0.16);
+
+  --shadow: 0px 4px 12px rgba(0, 0, 0, 0.45);
+  --shadow-hover: 0px 10px 24px rgba(0, 0, 0, 0.6);
+
+  background-color: var(--bg-body);
+  color: var(--text);
 }
 
-body.dark-theme .layout-container {
-  background-color: #111827;
+body.dark-theme .layout-container,
+body.dark-theme main#app {
+  background-color: var(--bg-body);
 }
 
 body.dark-theme .mobile-header {
-  background-color: #1f2937;
-  color: #f3f4f6;
+  background-color: var(--bg-surface);
+  border-bottom-color: var(--border-color);
+  color: var(--text);
 }
 
 body.dark-theme .mobile-header h1,
 body.dark-theme .menu-btn,
-body.dark-theme .tittle h1 {
-  color: #f3f4f6;
+body.dark-theme .tittle h1,
+body.dark-theme .page-title {
+  color: var(--text);
 }
 
 body.dark-theme .sidebar {
-  background-color: #1f2937;
-  border-right-color: #374151;
+  background-color: var(--bg-surface);
+  border-right-color: var(--border-color);
 }
 
 body.dark-theme .sidebar a {
-  color: #f3f4f6;
+  color: var(--text);
 }
 
 body.dark-theme .sidebar a:not(.active):hover {
-  background-color: #374151;
+  background-color: var(--bg-subtle);
+  color: var(--text);
 }
 
 body.dark-theme nav a.active {
-  background-color: #14532d;
-  color: #86efac;
+  background-color: var(--primary);
+  color: #0B1215;
+  box-shadow: none;
 }
 
-body.dark-theme main#app {
-  background-color: #111827;
-}
-
-body.dark-theme .page-title {
-  color: #f3f4f6;
-}
-
-body.dark-theme footer {
-  background-color: #111827;
-  color: #9ca3af;
-  border-top-color: #374151;
+body.dark-theme .footer {
+  background-color: #080D10;
+  border-top: 1px solid var(--border-color);
 }
 
 body.dark-theme .install-btn {
-  color: #F3F4F6;
+  background-color: var(--bg-subtle);
+  border-color: var(--border-color);
+  color: var(--text);
 }
 
 body.dark-theme .install-btn:hover {
-  background: #39414e;
+  background-color: var(--primary-soft);
+  border-color: var(--primary);
 }
 
-/* Modo oscuro */
+body.dark-theme .theme-btn.dark {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-color);
+  color: var(--text);
+}
+
+body.dark-theme .theme-btn.dark .theme-knob {
+  background-color: var(--primary);
+  color: #0B1215;
+}
+
+body.dark-theme .connection-status {
+  color: #86EFAC;
+  border-color: rgba(74, 222, 128, 0.35);
+}
 
 body.dark-theme #notify-btn {
-  background: #14532d;
-  color: #86efac;
+  background: var(--primary-soft);
+  color: #4ADE80;
 }
 
 body.dark-theme #notify-btn:hover {
-  background: #166534;
+  background: rgba(34, 197, 94, 0.26);
 }
 
 body.dark-theme .notification-warning {
-  background: #422006;
-  color: #fed7aa;
-  border-color: #9a3412;
+  background: var(--bg-surface);
+  color: var(--text);
+  border-color: var(--primary);
 }

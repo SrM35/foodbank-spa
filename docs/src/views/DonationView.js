@@ -15,7 +15,6 @@ export default async function DonationView() {
             name="nombreDonante" 
             placeholder="Ej. Brenda Lara" 
             required 
-            style="padding: 0.6rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 1rem;"
           />
         </div>
 
@@ -27,7 +26,6 @@ export default async function DonationView() {
             name="nombreProducto" 
             placeholder="Ej. Arroz" 
             required 
-            style="padding: 0.6rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 1rem;"
           />
         </div>
 
@@ -37,7 +35,6 @@ export default async function DonationView() {
             id="categoriaProducto" 
             name="categoriaProducto" 
             required 
-            style="padding: 0.6rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 1rem;"
           >
             <option value="" disabled selected>Selecciona una categoría</option>
             <option value="Granos y Cereales">Granos y Cereales</option>
@@ -58,7 +55,6 @@ export default async function DonationView() {
             min="1" 
             placeholder="Ej. 25" 
             required 
-            style="padding: 0.6rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 1rem;"
           />
         </div>
 

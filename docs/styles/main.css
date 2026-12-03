@@ -67,6 +67,26 @@
   border-color: var(--primary);
 }
 
+#filter-category {
+  min-height: 44px;
+  padding: 0.65rem 0.85rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-input);
+}
+
+#favorite-form input:focus,
+#favorite-form select:focus,
+#filter-category:focus,
+#formulario-donacion input:focus,
+#formulario-donacion select:focus {
+  outline: none;
+  border-color: var(--green-700);
+}
+
 .btn-link,
 .btn-delete,
 button.btn-secundario {
@@ -472,7 +492,7 @@ button.btn-secundario:hover {
   gap: 8px;
   min-height: 44px;
   padding: 11px 20px;
-  border: 2px solid var(--primary);
+  border: 1px solid var(--primary);
   border-radius: var(--radius-btn);
   background: var(--primary);
   color: var(--text);
@@ -568,7 +588,7 @@ button.btn-secundario:hover {
   flex: 1 1 240px;
   min-width: 0;
   padding: 11px 14px;
-  border: 2px solid #e5e7eb;
+  border: 1px solid #e5e7eb;
   border-radius: 10px;
   background: #fafafa;
   font: inherit;
@@ -643,110 +663,121 @@ button.btn-secundario:hover {
    MODO OSCURO (vistas)
    ========================================================== */
 
-body.dark-theme .card {
-  background-color: #1f2937;
-  color: #f3f4f6;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+body.dark-theme .btn-link {
+  background-color: var(--primary);
+  color: #0B1215;
+  box-shadow: none;
 }
 
-body.dark-theme .card h2,
-body.dark-theme .card h3 {
-  color: #f3f4f6;
+body.dark-theme .btn-link:hover {
+  background-color: var(--primary-hover);
+  color: #0B1215;
 }
 
-body.dark-theme .card p {
-  color: #d1d5db;
-}
-
-body.dark-theme .skeleton-card {
-  background-color: #1f2937;
-}
-
-body.dark-theme .skeleton {
-  background: linear-gradient(90deg, #374151 25%, #4b5563 50%, #374151 75%);
-}
-
-body.dark-theme .storage-card {
-  background-color: #374151;
-  color: #f3f4f6;
-  border-color: #4b5563;
-}
-
-body.dark-theme .storage-card h3 {
-  color: #f3f4f6;
-}
-
-body.dark-theme .storage-card p {
-  color: #d1d5db;
-}
-
-body.dark-theme .storage-meta {
-  color: #9ca3af;
-}
-
-body.dark-theme button.btn-secundario {
-  background-color: #4b5563;
-  color: #f3f4f6;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-}
-
-body.dark-theme button.btn-secundario:hover {
-  background-color: #6b7280;
-}
-
-/* Acerca de + Contacto */
+body.dark-theme .skeleton-card,
 body.dark-theme .about-hero,
 body.dark-theme .about-feature,
 body.dark-theme .contact-card {
-  background: #1f2937;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
 }
 
-body.dark-theme .about-lead,
-body.dark-theme .contact-field label {
-  color: #f3f4f6;
+body.dark-theme .skeleton {
+  background: linear-gradient(90deg, #131D22 25%, #1E2C33 50%, #131D22 75%);
+}
+
+body.dark-theme .storage-card {
+  background-color: var(--bg-subtle);
+  color: var(--text);
+  border-color: var(--border-color);
+}
+
+body.dark-theme .storage-card h3 {
+  color: var(--text);
+}
+
+body.dark-theme .storage-card p,
+body.dark-theme .storage-meta {
+  color: var(--muted);
 }
 
 body.dark-theme .about-feature h3,
 body.dark-theme .contact-card h3 {
-  color: #86efac;
-}
-
-body.dark-theme .about-feature p,
-body.dark-theme .contact-desc,
-body.dark-theme .contact-status,
-body.dark-theme .contact-permission {
-  color: #d1d5db;
+  color: #4ADE80;
 }
 
 body.dark-theme .about-icon,
 body.dark-theme .contact-icon {
-  background: #14532d;
-  color: #86efac;
+  background: var(--primary-soft);
+  color: #4ADE80;
 }
 
-body.dark-theme .contact-permission {
-  background: #374151;
+body.dark-theme .contact-btn {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #0B1215;
 }
 
-body.dark-theme .contact-field input {
-  background: #374151;
-  border-color: #4b5563;
-  color: #f3f4f6;
+body.dark-theme .contact-btn:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+  color: #0B1215;
 }
 
 body.dark-theme .contact-btn-outline {
   background: transparent;
-  color: #86efac;
+  color: var(--text);
+  border-color: var(--border-color);
+  box-shadow: none;
 }
 
-body.dark-theme .contact-results>* {
-  background: #374151;
-  border-color: #4b5563;
-  border-left-color: #22c55e;
+body.dark-theme .contact-btn-outline:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: #4ADE80;
+  box-shadow: none;
+}
+
+body.dark-theme .contact-permission,
+body.dark-theme .contact-field input,
+body.dark-theme .contact-results > * {
+  background: var(--bg-subtle);
+  border-color: var(--border-color);
+  color: var(--text);
+}
+
+body.dark-theme .contact-field input:focus {
+  border-color: var(--green-700);
+}
+
+body.dark-theme .contact-divider::before,
+body.dark-theme .contact-divider::after {
+  background: var(--border-color);
+}
+
+body.dark-theme .contact-results > * {
+  border-left-color: var(--primary);
 }
 
 body.dark-theme .contact-email {
-  color: #86efac;
-  border-color: #14532d;
+  color: #4ADE80;
+  border-color: var(--primary-soft);
+}
+
+body.dark-theme .sw-ok {
+  color: #4ADE80;
+}
+
+body.dark-theme .sw-no {
+  color: #F87171;
+}
+
+body.dark-theme .sw-slot {
+  border-color: var(--border-color);
+}
+
+body.dark-theme .sw-slot-on {
+  background: var(--primary-soft);
+  border-color: var(--primary);
 }

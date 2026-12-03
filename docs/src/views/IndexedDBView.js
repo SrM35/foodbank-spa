@@ -112,12 +112,12 @@ export default async function IndexedDBView() {
         <form id="favorite-form" style="display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem;">
           <div>
             <label for="fav-name" style="display: block; font-weight: 600; margin-bottom: 0.5rem;">Nombre del alimento:</label>
-            <input type="text" id="fav-name" required placeholder="Ej. Avena integral" style="width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;" />
+            <input type="text" id="fav-name" required placeholder="Ej. Avena integral" />
           </div>
 
           <div>
             <label for="fav-category" style="display: block; font-weight: 600; margin-bottom: 0.5rem;">Categoría:</label>
-            <select id="fav-category" style="width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+            <select id="fav-category">
               <option value="Cereales">Cereales</option>
               <option value="Enlatados">Enlatados</option>
               <option value="Lácteos">Lácteos</option>
@@ -134,7 +134,7 @@ export default async function IndexedDBView() {
 
       <div style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem;">
         <label for="filter-category" style="font-weight: 600;">Filtrar por categoría:</label>
-        <select id="filter-category" style="padding: 0.5rem 1rem; border-radius: 0.5rem; border: 1px solid #d1d5db;">
+        <select id="filter-category">
           <option value="all">Todas las categorías</option>
           <option value="Cereales">Cereales</option>
           <option value="Enlatados">Enlatados</option>
